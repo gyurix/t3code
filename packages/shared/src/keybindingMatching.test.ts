@@ -41,6 +41,20 @@ describe("resolveEventKeys", () => {
   });
 });
 
+describe("resolveEventKeys function keys", () => {
+  it("falls back to the physical function key when the engine reports no key name", () => {
+    // WebKitGTK reports the Copilot key (Shift+Super+F23) this way.
+    const keys = resolveEventKeys(event("Unidentified", { code: "F23", shiftKey: true }));
+    expect(keys.has("f23")).toBe(true);
+  });
+
+  it("keeps a named function key as reported", () => {
+    const keys = resolveEventKeys(event("F6", { code: "F6" }));
+    expect(keys.has("f6")).toBe(true);
+    expect(keys.has("f23")).toBe(false);
+  });
+});
+
 describe("matchesKeybindingShortcutModifiers", () => {
   const modifiers = (m: Partial<ShortcutEventLike>) => ({ ...event(""), ...m });
   const modS = { ...shortcut("s"), modKey: true };

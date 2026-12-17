@@ -108,6 +108,10 @@ export function shortcutKeyFromEvent(
   const numpadDigit =
     event.key === "Unidentified" ? event.code?.match(/^Numpad([0-9])$/)?.[1] : undefined;
   if (numpadDigit) return numpadDigit;
+  // WebKitGTK has no name for F13-F24 under Shift (the Copilot key is Shift+Super+F23).
+  const functionKey =
+    event.key === "Unidentified" ? event.code?.match(/^F([0-9]{1,2})$/)?.[0] : undefined;
+  if (functionKey) return functionKey.toLowerCase();
   const physicalKey = event.code ? EVENT_CODE_SHORTCUT_KEYS[event.code] : undefined;
   return physicalKey ?? layoutKey;
 }

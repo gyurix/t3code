@@ -87,6 +87,23 @@ describe("KeybindingsSettings.logic", () => {
     ).toBe("mod+insert");
   });
 
+  it("captures the Copilot key that WebKitGTK reports without a key name", () => {
+    expect(
+      keybindingFromKeyboardEvent(
+        {
+          key: "Unidentified",
+          code: "F23",
+          metaKey: false,
+          ctrlKey: false,
+          altKey: false,
+          shiftKey: true,
+        },
+        "Linux x86_64",
+        { layoutCharacter: true },
+      ),
+    ).toBe("shift+f23");
+  });
+
   it("keeps recording after a modifier, a bare dead key or AltGr text input", () => {
     const released = { metaKey: false, ctrlKey: false, altKey: false, shiftKey: false };
     const altGraph = { ...released, getModifierState: (key: string) => key === "AltGraph" };
